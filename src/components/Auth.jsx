@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { supabase } from '../supabase'
-import { useTranslation } from '../context/TranslationContext'
-import LanguageSelector from './LanguageSelector'
+import { useTranslation } from '../context/TranslationContext.jsx'
+import LanguageSelector from './LanguageSelector.jsx'
 
 function Auth({ onAuthSuccess }) {
   const { t } = useTranslation()

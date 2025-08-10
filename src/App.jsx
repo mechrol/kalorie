@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react'
 import { supabase } from './supabase'
-import { useTranslation } from './context/TranslationContext'
-import Auth from './components/Auth'
-import LanguageSelector from './components/LanguageSelector'
+import { useTranslation } from './context/TranslationContext.jsx'
+import Auth from './components/Auth.jsx'
+import LanguageSelector from './components/LanguageSelector.jsx'
+import ProductsList from './components/ProductsList.jsx'
+
+// Version identifier for cache busting - using define from vite config
+const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.0.0'
+console.log('Kalorie App Version:', APP_VERSION)
 
 function App() {
   const { t } = useTranslation()
@@ -125,6 +130,7 @@ function App() {
       <div className="header">
         <div className="header-top">
           <LanguageSelector />
+          <div className="version-badge">v{APP_VERSION}</div>
         </div>
         <h1>{t('appTitle')}</h1>
         <p>{t('appSubtitle')}</p>
@@ -185,24 +191,7 @@ function App() {
           </form>
         </div>
 
-        <div className="products-list">
-          <h2>{t('productsList')} ({products.length})</h2>
-          
-          {loading ? (
-            <div className="loading">{t('loadingProducts')}</div>
-          ) : products.length === 0 ? (
-            <div className="loading">{t('noProducts')}</div>
-          ) : (
-            <div className="products-grid">
-              {products.map((product) => (
-                <div key={product.id} className="product-card">
-                  <div className="product-name">{product.produkty}</div>
-                  <div className="product-calories">{product.kalorie}</div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <ProductsList products={products} loading={loading} />
       </div>
     </div>
   )

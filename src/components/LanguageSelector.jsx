@@ -1,5 +1,5 @@
 import React from 'react'
-import { useTranslation } from '../context/TranslationContext'
+import { useTranslation } from '../context/TranslationContext.jsx'
 
 function LanguageSelector() {
   const { t, language, changeLanguage } = useTranslation()

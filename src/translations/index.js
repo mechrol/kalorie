@@ -29,6 +29,8 @@ export const translations = {
     productsList: "Lista produktów",
     noProducts: "Brak produktów w bazie danych",
     loadingProducts: "Ładowanie produktów...",
+    showAll: "Pokaż wszystkie",
+    showLess: "Pokaż mniej",
     
     // Messages
     allFieldsRequired: "Wszystkie pola są wymagane",
@@ -73,6 +75,8 @@ export const translations = {
     productsList: "Lista produselor",
     noProducts: "Nu există produse în baza de date",
     loadingProducts: "Se încarcă produsele...",
+    showAll: "Arată toate",
+    showLess: "Arată mai puțin",
     
     // Messages
     allFieldsRequired: "Toate câmpurile sunt obligatorii",
@@ -117,6 +121,8 @@ export const translations = {
     productsList: "Products list",
     noProducts: "No products in database",
     loadingProducts: "Loading products...",
+    showAll: "Show all",
+    showLess: "Show less",
     
     // Messages
     allFieldsRequired: "All fields are required",
